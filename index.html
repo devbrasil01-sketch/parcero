@@ -1,1582 +1,1061 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- ─── SEO Básico ────────────────────────────────────────── -->
-  <title>Parcero — Parcerias Imobiliárias entre Corretores</title>
-  <meta name="description" content="Conecte quem tem o cliente a quem tem o imóvel. Registre indicações, combine a parceria e acompanhe cada oportunidade." />
-  <meta name="keywords" content="parceria imobiliária, corretor, proptech, imóveis, indicação, plataforma" />
+  <!-- SEO Básico -->
+  <title>Parcero — Parcerias imobiliárias entre corretores e imobiliárias</title>
+  <meta
+    name="description"
+    content="Parcero conecta quem tem o cliente a quem tem o imóvel. Cadastre imóveis e demandas, encontre parceiros na sua cidade e registre a parceria antes da visita. R$ 89,90/mês após o lançamento, sem percentual sobre a comissão."
+  />
   <meta name="theme-color" content="#102A43" />
   <link rel="canonical" href="https://parcero-teal.vercel.app/" />
 
-  <!-- ─── Favicon ───────────────────────────────────────────── -->
+  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="alternate icon" href="/public/favicon.svg" />
 
-  <!-- ─── Open Graph ────────────────────────────────────────── -->
-  <meta property="og:type"        content="website" />
-  <meta property="og:site_name"   content="Parcero" />
-  <meta property="og:url"         content="https://parcero-teal.vercel.app/" />
-  <meta property="og:title"       content="Parcero — Parcerias Imobiliárias entre Corretores" />
-  <meta property="og:description" content="Conecte quem tem o cliente a quem tem o imóvel. Registre indicações, combine a parceria e acompanhe cada oportunidade." />
-  <meta property="og:image"       content="https://parcero-teal.vercel.app/og-parcero.jpg" />
-  <meta property="og:image:width"  content="1200" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Parcero" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://parcero-teal.vercel.app/" />
+  <meta property="og:title" content="Parcero — Parcerias imobiliárias entre corretores" />
+  <meta
+    property="og:description"
+    content="Cadastre seus imóveis e demandas, encontre parceiros na sua cidade e registre a parceria antes da visita. Turma Fundadora com até 50 vagas."
+  />
+  <meta property="og:image" content="https://parcero-teal.vercel.app/og-parcero.jpg" />
+  <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:type"   content="image/jpeg" />
-  <meta property="og:image:alt"    content="Parcero — plataforma de parcerias imobiliárias entre corretores" />
-  <meta property="og:locale"      content="pt_BR" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Parcero — Parcerias imobiliárias entre corretores. Quem tem o cliente encontra quem tem o imóvel." />
 
-  <!-- ─── Twitter / X Card ─────────────────────────────────── -->
-  <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="Parcero — Parcerias Imobiliárias entre Corretores" />
-  <meta name="twitter:description" content="Conecte quem tem o cliente a quem tem o imóvel. Registre indicações, combine a parceria e acompanhe cada oportunidade." />
-  <meta name="twitter:image"       content="https://parcero-teal.vercel.app/og-parcero.jpg" />
-  <meta name="twitter:image:alt"   content="Parcero — plataforma de parcerias imobiliárias entre corretores" />
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Parcero — Parcerias imobiliárias entre corretores" />
+  <meta
+    name="twitter:description"
+    content="Cadastre seus imóveis e demandas, encontre parceiros na sua cidade e registre a parceria antes da visita. Turma Fundadora com até 50 vagas."
+  />
+  <meta name="twitter:image" content="https://parcero-teal.vercel.app/og-parcero.jpg" />
+  <meta name="twitter:image:alt" content="Parcero — Parcerias imobiliárias entre corretores" />
 
-  <!-- ─── Supabase JS ───────────────────────────────────────── -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <!-- Fontes e Estilos -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --navy:      #102A43;
-      --navy-light:#1a3a58;
-      --teal:      #16B8A6;
-      --teal-dark: #0fa090;
-      --teal-soft: rgba(22,184,166,.1);
-      --sky:       #46A6FF;
-      --sky-soft:  rgba(70,166,255,.1);
-      --sand:      #F5F1E8;
-      --sand-dark: #EDE8DC;
-      --white:     #FFFFFF;
-      --gray-1:    #F8F9FA;
-      --gray-2:    #E9ECEF;
-      --gray-3:    #ADB5BD;
-      --gray-4:    #6C757D;
-      --text-body: #2D3748;
-      --radius:    12px;
-      --radius-lg: 20px;
-      --radius-xl: 28px;
-      --shadow-md: 0 4px 16px rgba(16,42,67,.08);
-      --shadow-lg: 0 12px 40px rgba(16,42,67,.12);
-      --shadow-xl: 0 24px 64px rgba(16,42,67,.16);
-    }
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: var(--white);
-      color: var(--text-body);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    a { text-decoration: none; color: inherit; }
-
-    /* NAVBAR */
-    .navbar {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(16,42,67,.06);
-      padding: 0 32px;
-      transition: box-shadow .3s;
-    }
-    .navbar__inner {
-      max-width: 1200px; margin: 0 auto;
-      height: 68px;
-      display: flex; align-items: center; justify-content: space-between; gap: 32px;
-    }
-    .navbar__logo {
-      display: flex; align-items: center; flex-shrink: 0; text-decoration: none;
-    }
-    .navbar__logo-img {
-      height: 32px; width: auto; max-height: 34px; min-height: 30px;
-      display: block; object-fit: contain;
-    }
-    .navbar__nav { display: flex; align-items: center; gap: 4px; list-style: none; }
-    .navbar__nav a {
-      font-size: 14px; font-weight: 500; color: var(--gray-4);
-      padding: 6px 14px; border-radius: 8px; transition: color .2s, background .2s;
-    }
-    .navbar__nav a:hover { color: var(--navy); background: var(--sand); }
-    .navbar__actions { display: flex; align-items: center; gap: 12px; }
-    .btn-ghost {
-      font-size: 14px; font-weight: 600; color: var(--navy);
-      padding: 8px 18px; border-radius: var(--radius);
-      border: none; background: transparent; font-family: inherit; cursor: pointer;
-      transition: background .2s;
-    }
-    .btn-ghost:hover { background: var(--sand); }
-    .btn-primary {
-      font-size: 14px; font-weight: 700; color: var(--white);
-      padding: 10px 22px; border-radius: var(--radius);
-      background: var(--teal); border: none; cursor: pointer; font-family: inherit;
-      transition: background .2s, transform .15s, box-shadow .2s; letter-spacing: -.1px;
-    }
-    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(22,184,166,.35); }
-
-    /* HERO */
-    .hero {
-      padding: 96px 32px 112px;
-      overflow: hidden; position: relative;
-    }
-    .hero::before {
-      content: ''; position: absolute; top: -200px; right: -200px;
-      width: 700px; height: 700px;
-      background: radial-gradient(ellipse, rgba(70,166,255,.07) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero::after {
-      content: ''; position: absolute; bottom: -100px; left: -100px;
-      width: 500px; height: 500px;
-      background: radial-gradient(ellipse, rgba(22,184,166,.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero__inner {
-      max-width: 1200px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 72px; align-items: center;
-    }
-    .hero__badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 100px;
-      background: var(--teal-soft); border: 1px solid rgba(22,184,166,.2);
-      font-size: 12px; font-weight: 700; color: var(--teal-dark);
-      letter-spacing: .3px; text-transform: uppercase;
-      margin-bottom: 28px;
-      animation: fadeDown .6s ease both;
-    }
-    .hero__badge::before {
-      content: ''; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--teal); animation: pulse 2s ease infinite;
-    }
-    .hero__title {
-      font-size: clamp(34px, 3.8vw, 50px); font-weight: 800; color: var(--navy);
-      line-height: 1.12; letter-spacing: -1.5px; margin-bottom: 22px;
-      animation: fadeDown .6s .1s ease both;
-    }
-    .hero__title em { font-style: normal; color: var(--teal); }
-    .hero__subtitle {
-      font-size: 18px; color: var(--gray-4); line-height: 1.65;
-      margin-bottom: 38px; max-width: 480px;
-      animation: fadeDown .6s .2s ease both;
-    }
-    .hero__actions {
-      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-      animation: fadeDown .6s .3s ease both;
-    }
-    .btn-hero-primary {
-      font-size: 15px; font-weight: 700; color: var(--white);
-      padding: 14px 28px; border-radius: var(--radius);
-      background: var(--teal); border: none; cursor: pointer; font-family: inherit;
-      transition: background .2s, transform .15s, box-shadow .2s; letter-spacing: -.2px;
-    }
-    .btn-hero-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(22,184,166,.4); }
-    .btn-hero-secondary {
-      font-size: 15px; font-weight: 600; color: var(--navy);
-      padding: 14px 28px; border-radius: var(--radius);
-      background: transparent; border: 1.5px solid var(--gray-2);
-      cursor: pointer; font-family: inherit;
-      display: flex; align-items: center; gap: 8px;
-      transition: border-color .2s, background .2s, transform .15s;
-    }
-    .btn-hero-secondary:hover { border-color: var(--navy); background: var(--sand); transform: translateY(-1px); }
-    .btn-hero-secondary svg { transition: transform .2s; }
-    .btn-hero-secondary:hover svg { transform: translateX(3px); }
-    .hero__trust {
-      margin-top: 34px; display: flex; align-items: center; gap: 18px;
-      animation: fadeDown .6s .4s ease both;
-    }
-    .trust-item { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--gray-4); }
-    .trust-item svg { color: var(--teal); flex-shrink: 0; }
-    .trust-div { width: 1px; height: 14px; background: var(--gray-2); }
-
-    /* PRODUCT PANEL */
-    .hero__panel { position: relative; animation: fadeLeft .8s .2s ease both; }
-    .panel-blob {
-      position: absolute; top: -40px; right: -40px;
-      width: 320px; height: 320px;
-      background: linear-gradient(135deg, rgba(70,166,255,.12), rgba(22,184,166,.12));
-      border-radius: 50%; filter: blur(40px);
-      pointer-events: none; z-index: 0;
-    }
-    .product-panel {
-      position: relative; z-index: 1;
-      background: var(--white); border-radius: var(--radius-xl);
-      border: 1px solid rgba(16,42,67,.08); box-shadow: var(--shadow-xl);
-      overflow: hidden;
-    }
-    .panel-header {
-      background: var(--navy); padding: 16px 20px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .panel-header-logo { display: flex; align-items: center; gap: 8px; }
-    .panel-header-icon { width: 28px; height: 28px; object-fit: contain; display: block; flex-shrink: 0; }
-    .panel-header-name { font-size: 14px; font-weight: 700; color: var(--white); letter-spacing: -.3px; }
-    .panel-tab {
-      font-size: 11px; font-weight: 600; color: rgba(255,255,255,.5);
-      background: rgba(255,255,255,.08); padding: 4px 10px; border-radius: 6px;
-      display: flex; align-items: center; gap: 5px;
-    }
-    .panel-tab::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
-
-    .panel-notif {
-      margin: 18px 18px 0;
-      background: linear-gradient(135deg, rgba(22,184,166,.07), rgba(70,166,255,.05));
-      border: 1px solid rgba(22,184,166,.2);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      display: flex; align-items: flex-start; gap: 10px;
-    }
-    .notif-icon {
-      width: 32px; height: 32px; background: var(--teal); border-radius: 8px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .notif-icon svg { width: 15px; height: 15px; color: white; }
-    .notif-label { font-size: 11px; font-weight: 700; color: var(--teal-dark); letter-spacing: .4px; text-transform: uppercase; margin-bottom: 2px; }
-    .notif-title { font-size: 13px; font-weight: 600; color: var(--navy); }
-    .notif-time { font-size: 11px; color: var(--gray-3); margin-top: 2px; }
-
-    .panel-card {
-      margin: 14px 18px 18px;
-      border: 1px solid var(--gray-2); border-radius: var(--radius); overflow: hidden;
-    }
-    .card-head {
-      background: var(--sand); padding: 16px 18px;
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-    }
-    .card-badge {
-      font-size: 10px; font-weight: 700; color: var(--gray-4); text-transform: uppercase;
-      letter-spacing: .5px; background: var(--sand-dark); padding: 3px 8px; border-radius: 5px;
-      display: inline-block; margin-bottom: 6px;
-    }
-    .card-title { font-size: 17px; font-weight: 800; color: var(--navy); letter-spacing: -.4px; }
-    .card-loc {
-      font-size: 12px; font-weight: 500; color: var(--gray-4); margin-top: 3px;
-      display: flex; align-items: center; gap: 4px;
-    }
-    .card-loc svg { width: 11px; height: 11px; color: var(--sky); }
-    .card-price { font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -.8px; white-space: nowrap; }
-    .card-price-lbl { font-size: 10px; font-weight: 600; color: var(--gray-3); text-transform: uppercase; letter-spacing: .3px; text-align: right; margin-bottom: 2px; }
-    .card-body { padding: 14px 18px; }
-    .card-features { display: flex; gap: 10px; margin-bottom: 12px; }
-    .feat-chip {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 12px; font-weight: 600; color: var(--navy);
-      background: var(--gray-1); border: 1px solid var(--gray-2);
-      padding: 5px 10px; border-radius: 8px;
-    }
-    .feat-chip svg { width: 13px; height: 13px; color: var(--sky); }
-    .card-match {
-      display: flex; align-items: center; gap: 7px;
-      font-size: 12px; font-weight: 600; color: var(--teal-dark);
-      background: var(--teal-soft); border: 1px solid rgba(22,184,166,.2);
-      padding: 8px 12px; border-radius: 8px; margin-bottom: 12px;
-    }
-    .card-match svg { width: 14px; height: 14px; flex-shrink: 0; }
-    .match-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s ease infinite; flex-shrink: 0; }
-    .btn-card {
-      width: 100%; font-size: 13px; font-weight: 700; color: var(--white);
-      padding: 11px 0; border-radius: 8px; background: var(--teal);
-      border: none; cursor: pointer; font-family: inherit;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      transition: background .2s, box-shadow .2s;
-    }
-    .btn-card:hover { background: var(--teal-dark); box-shadow: 0 6px 18px rgba(22,184,166,.35); }
-    .btn-card svg { width: 14px; height: 14px; }
-    .panel-stats {
-      background: var(--gray-1); border-top: 1px solid var(--gray-2);
-      padding: 12px 18px; display: flex; justify-content: space-between;
-    }
-    .stat-val { font-size: 14px; font-weight: 800; color: var(--navy); letter-spacing: -.3px; text-align: center; }
-    .stat-lbl { font-size: 10px; font-weight: 500; color: var(--gray-3); text-transform: uppercase; letter-spacing: .3px; margin-top: 1px; text-align: center; }
-
-    /* Floating cards */
-    .float-card {
-      position: absolute;
-      background: var(--white); border: 1px solid rgba(16,42,67,.08);
-      border-radius: var(--radius); box-shadow: var(--shadow-lg);
-      padding: 10px 14px; display: flex; align-items: center; gap: 10px;
-      white-space: nowrap; z-index: 2;
-    }
-    .float-card--tl { top: -20px; left: -30px; animation: floatUp 3s ease-in-out infinite; }
-    .float-card--br { bottom: 60px; right: -30px; animation: floatUp 3s 1.5s ease-in-out infinite; }
-    .float-icon {
-      width: 32px; height: 32px; border-radius: 8px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .float-icon--teal { background: var(--teal-soft); }
-    .float-icon--sky { background: var(--sky-soft); }
-    .float-icon svg { width: 16px; height: 16px; }
-    .float-lbl { font-size: 10px; font-weight: 600; color: var(--gray-3); text-transform: uppercase; letter-spacing: .3px; }
-    .float-val { font-size: 13px; font-weight: 700; color: var(--navy); letter-spacing: -.2px; }
-
-    /* BENEFITS */
-    .benefits { background: var(--sand); padding: 96px 32px; }
-    .section-header { text-align: center; margin-bottom: 60px; }
-    .section-tag {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
-      color: var(--teal-dark); margin-bottom: 14px;
-    }
-    .section-tag span { width: 18px; height: 2px; background: var(--teal); display: inline-block; border-radius: 2px; }
-    .section-title { font-size: clamp(26px, 3vw, 38px); font-weight: 800; color: var(--navy); letter-spacing: -1px; line-height: 1.15; margin-bottom: 14px; }
-    .section-subtitle { font-size: 17px; color: var(--gray-4); max-width: 500px; margin: 0 auto; line-height: 1.6; }
-    .benefits__grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .benefit-card {
-      background: var(--white); border-radius: var(--radius);
-      border: 1px solid rgba(16,42,67,.06);
-      padding: 36px 30px;
-      position: relative; overflow: hidden;
-      transition: transform .25s, box-shadow .25s, border-color .25s;
-    }
-    .benefit-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--teal), var(--sky));
-      transform: scaleX(0); transform-origin: left; transition: transform .3s;
-    }
-    .benefit-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: rgba(22,184,166,.15); }
-    .benefit-card:hover::before { transform: scaleX(1); }
-    .benefit-step { font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--teal); margin-bottom: 18px; }
-    .benefit-icon {
-      width: 52px; height: 52px; border-radius: 14px; background: var(--sand);
-      display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
-      transition: background .25s;
-    }
-    .benefit-card:hover .benefit-icon { background: var(--teal-soft); }
-    .benefit-icon svg { width: 24px; height: 24px; color: var(--navy); transition: color .25s; }
-    .benefit-card:hover .benefit-icon svg { color: var(--teal); }
-    .benefit-title { font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -.4px; margin-bottom: 10px; }
-    .benefit-desc { font-size: 14px; color: var(--gray-4); line-height: 1.65; }
-    .benefit-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 13px; font-weight: 700; color: var(--teal-dark);
-      margin-top: 20px; transition: gap .2s; cursor: pointer;
-    }
-    .benefit-link:hover { gap: 10px; }
-    .benefit-link svg { width: 14px; height: 14px; }
-
-    /* HOW IT WORKS */
-    .how-it-works { padding: 96px 32px; background: var(--white); }
-    .how__inner { max-width: 1200px; margin: 0 auto; }
-    .steps {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 0; margin-top: 60px; position: relative;
-    }
-    .steps::before {
-      content: ''; position: absolute;
-      top: 32px; left: calc(12.5% + 16px); right: calc(12.5% + 16px);
-      height: 1px;
-      background: linear-gradient(90deg, var(--teal), var(--sky));
-      z-index: 0;
-    }
-    .step { text-align: center; padding: 0 20px; position: relative; z-index: 1; }
-    .step-num {
-      width: 64px; height: 64px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 18px;
-      font-size: 20px; font-weight: 800;
-    }
-    .step:nth-child(1) .step-num { background: var(--teal); color: var(--white); }
-    .step:nth-child(2) .step-num { background: var(--white); color: var(--navy); border: 2px solid var(--gray-2); }
-    .step:nth-child(3) .step-num { background: var(--white); color: var(--navy); border: 2px solid var(--gray-2); }
-    .step:nth-child(4) .step-num { background: var(--white); color: var(--navy); border: 2px solid var(--gray-2); }
-    .step-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; letter-spacing: -.2px; }
-    .step-desc { font-size: 13px; color: var(--gray-4); line-height: 1.6; }
-
-    /* CTA BANNER */
-    .cta-banner { padding: 72px 32px; background: var(--sand); }
-    .cta-inner {
-      max-width: 1200px; margin: 0 auto;
-      background: var(--navy); border-radius: var(--radius-xl);
-      padding: 72px 72px;
-      display: flex; align-items: center; justify-content: space-between; gap: 48px;
-      position: relative; overflow: hidden;
-    }
-    .cta-inner::before {
-      content: ''; position: absolute; top: -100px; right: -100px;
-      width: 400px; height: 400px;
-      background: radial-gradient(ellipse, rgba(22,184,166,.18) 0%, transparent 65%);
-    }
-    .cta-inner::after {
-      content: ''; position: absolute; bottom: -80px; left: -60px;
-      width: 300px; height: 300px;
-      background: radial-gradient(ellipse, rgba(70,166,255,.12) 0%, transparent 65%);
-    }
-    .cta-content { position: relative; z-index: 1; }
-    .cta-eyebrow {
-      font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
-      color: var(--teal); margin-bottom: 14px;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .cta-eyebrow::before { content: ''; display: inline-block; width: 16px; height: 2px; background: var(--teal); border-radius: 2px; }
-    .cta-title { font-size: clamp(24px, 3vw, 36px); font-weight: 800; color: var(--white); letter-spacing: -1px; line-height: 1.15; margin-bottom: 10px; }
-    .cta-desc { font-size: 16px; color: rgba(255,255,255,.5); line-height: 1.55; max-width: 440px; }
-    .cta-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; position: relative; z-index: 1; flex-shrink: 0; }
-    .btn-cta-primary {
-      font-size: 15px; font-weight: 700; color: var(--navy);
-      padding: 16px 32px; border-radius: var(--radius);
-      background: var(--white); border: none; cursor: pointer; font-family: inherit;
-      white-space: nowrap; transition: transform .15s, box-shadow .2s;
-    }
-    .btn-cta-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,.25); }
-    .btn-cta-secondary {
-      font-size: 14px; font-weight: 600; color: rgba(255,255,255,.6);
-      cursor: pointer; padding: 8px 16px; border-radius: var(--radius);
-      display: flex; align-items: center; gap: 8px;
-      transition: color .2s, background .2s;
-      border: none; background: transparent; font-family: inherit; white-space: nowrap;
-    }
-    .btn-cta-secondary:hover { color: var(--white); background: rgba(255,255,255,.08); }
-    .btn-cta-secondary svg { width: 14px; height: 14px; }
-    .cta-guarantee { font-size: 11px; color: rgba(255,255,255,.28); text-align: right; }
-
-    /* FOOTER */
-    footer { background: var(--navy); padding: 56px 32px 32px; border-top: 1px solid rgba(255,255,255,.06); }
-    .footer__inner { max-width: 1200px; margin: 0 auto; }
-    .footer__top {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 48px;
-      padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,.07);
-    }
-    .footer-logo { display: flex; align-items: center; margin-bottom: 16px; }
-    .footer__logo-img {
-      height: 32px; width: auto; max-height: 34px; min-height: 30px;
-      display: block; object-fit: contain;
-    }
-    .footer-tagline { font-size: 13px; color: rgba(255,255,255,.4); max-width: 250px; line-height: 1.6; }
-    .footer__links { display: flex; gap: 56px; }
-    .footer-col-title { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 14px; }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .footer-col ul a { font-size: 13px; color: rgba(255,255,255,.5); transition: color .2s; }
-    .footer-col ul a:hover { color: var(--white); }
-    .footer__bottom { margin-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .footer-copy { font-size: 12px; color: rgba(255,255,255,.22); }
-    .footer-badges { display: flex; gap: 10px; }
-    .footer-badge { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.32); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.07); padding: 4px 10px; border-radius: 6px; }
-
-    /* ANIMATIONS */
-    @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes fadeLeft { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .6; transform: scale(.8); } }
-    @keyframes floatUp { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-d1 { transition-delay: .1s; }
-    .reveal-d2 { transition-delay: .2s; }
-    .reveal-d3 { transition-delay: .3s; }
-    .reveal-d4 { transition-delay: .4s; }
-
-    /* ─── MODAL ─────────────────────────────────── */
-    .modal-overlay {
-      position: fixed; inset: 0; z-index: 1000;
-      background: rgba(16,42,67,.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px;
-      opacity: 0; pointer-events: none;
-      transition: opacity .25s ease;
-    }
-    .modal-overlay.open { opacity: 1; pointer-events: all; }
-
-    .modal {
-      background: var(--white);
-      border-radius: var(--radius-xl);
-      width: 100%; max-width: 560px;
-      max-height: 92vh; overflow-y: auto;
-      box-shadow: var(--shadow-xl);
-      transform: translateY(24px) scale(.97);
-      transition: transform .3s cubic-bezier(.34,1.56,.64,1);
-      scroll-behavior: smooth;
-    }
-    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
-
-    .modal__head {
-      padding: 28px 28px 0;
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
-      position: sticky; top: 0; background: var(--white);
-      border-bottom: 1px solid var(--gray-2); padding-bottom: 20px;
-      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    }
-    .modal__title-wrap {}
-    .modal__eyebrow {
-      font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-      color: var(--teal); margin-bottom: 4px;
-    }
-    .modal__title {
-      font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.25;
-    }
-    .modal__close {
-      flex-shrink: 0; width: 36px; height: 36px;
-      border: none; background: var(--gray-1); border-radius: 50%;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-      color: var(--gray-4); transition: background .2s, color .2s; margin-top: 2px;
-    }
-    .modal__close:hover { background: var(--gray-2); color: var(--navy); }
-
-    .modal__body { padding: 24px 28px 28px; }
-
-    /* Form grid */
-    .form-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
-    }
-    .form-grid .span-2 { grid-column: 1 / -1; }
-
-    .form-group { display: flex; flex-direction: column; gap: 5px; }
-    .form-label {
-      font-size: 12px; font-weight: 600; color: var(--navy); letter-spacing: .01em;
-    }
-    .form-label span { color: var(--teal); margin-left: 2px; }
-    .form-input, .form-select {
-      height: 44px; padding: 0 14px;
-      border: 1.5px solid var(--gray-2); border-radius: 10px;
-      font-family: inherit; font-size: 14px; color: var(--text-body);
-      background: var(--white); outline: none;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .form-input:focus, .form-select:focus {
-      border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(22,184,166,.12);
-    }
-    .form-input.error, .form-select.error {
-      border-color: #e53e3e;
-      box-shadow: 0 0 0 3px rgba(229,62,62,.10);
-    }
-    .form-select { appearance: none; cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236C757D' stroke-width='2'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 12px center;
-      padding-right: 36px;
-    }
-    .form-error-msg {
-      font-size: 11px; color: #e53e3e; font-weight: 500; display: none;
-    }
-    .form-error-msg.show { display: block; }
-
-    /* Divisor opcional */
-    .form-divider {
-      grid-column: 1 / -1;
-      display: flex; align-items: center; gap: 10px; margin: 4px 0;
-    }
-    .form-divider::before, .form-divider::after {
-      content: ''; flex: 1; height: 1px; background: var(--gray-2);
-    }
-    .form-divider-label {
-      font-size: 11px; font-weight: 600; color: var(--gray-3);
-      white-space: nowrap; text-transform: uppercase; letter-spacing: .06em;
-    }
-
-    /* Checkbox privacidade */
-    .form-check {
-      grid-column: 1 / -1;
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 14px; background: var(--sand); border-radius: 10px;
-      border: 1.5px solid transparent; transition: border-color .2s;
-    }
-    .form-check.error { border-color: #e53e3e; }
-    .form-check input[type="checkbox"] {
-      width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px;
-      accent-color: var(--teal); cursor: pointer;
-    }
-    .form-check-label {
-      font-size: 12px; color: var(--gray-4); line-height: 1.5;
-    }
-    .form-check-label a { color: var(--teal); font-weight: 600; text-decoration: underline; }
-
-    /* Botão submit */
-    .btn-modal-submit {
-      width: 100%; height: 50px; margin-top: 18px;
-      background: var(--teal); color: var(--white);
-      border: none; border-radius: var(--radius); cursor: pointer;
-      font-family: inherit; font-size: 15px; font-weight: 700;
-      letter-spacing: -.1px;
-      transition: background .2s, transform .15s, box-shadow .2s;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .btn-modal-submit:hover:not(:disabled) {
-      background: var(--teal-dark); transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(22,184,166,.35);
-    }
-    .btn-modal-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
-
-    .btn-modal-submit .spinner {
-      width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.4);
-      border-top-color: #fff; border-radius: 50%;
-      animation: spin .7s linear infinite; display: none;
-    }
-    .btn-modal-submit.loading .spinner { display: block; }
-    .btn-modal-submit.loading .btn-label { display: none; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Estado de sucesso */
-    .modal-success {
-      display: none; flex-direction: column; align-items: center;
-      text-align: center; padding: 40px 28px 48px; gap: 16px;
-    }
-    .modal-success.show { display: flex; }
-    .modal-form-wrap.hide { display: none; }
-    .success-icon {
-      width: 72px; height: 72px; border-radius: 50%;
-      background: rgba(22,184,166,.12);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .success-title {
-      font-size: 22px; font-weight: 800; color: var(--navy);
-    }
-    .success-desc {
-      font-size: 15px; color: var(--gray-4); line-height: 1.6; max-width: 360px;
-    }
-
-    /* Erro global */
-    .form-global-error {
-      background: #fff5f5; border: 1px solid #feb2b2; border-radius: 10px;
-      padding: 12px 14px; font-size: 13px; color: #c53030;
-      margin-top: 14px; display: none;
-    }
-    .form-global-error.show { display: block; }
-
-    /* ─── HAMBURGER BUTTON ─────────────────────────────────── */
-    .navbar__hamburger {
-      display: none;
-      flex-direction: column; justify-content: center; align-items: center; gap: 5px;
-      width: 40px; height: 40px; border: none; background: transparent;
-      cursor: pointer; border-radius: 8px; transition: background .2s; flex-shrink: 0;
-    }
-    .navbar__hamburger:hover { background: var(--sand); }
-    .navbar__hamburger span {
-      display: block; width: 22px; height: 2px; background: var(--navy);
-      border-radius: 2px; transition: transform .25s, opacity .2s;
-    }
-    .navbar__hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .navbar__hamburger.open span:nth-child(2) { opacity: 0; }
-    .navbar__hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* ─── MOBILE DRAWER ────────────────────────────────────── */
-    .navbar__drawer {
-      display: none;
-      position: fixed; inset: 68px 0 0 0; z-index: 99;
-      background: rgba(255,255,255,.97);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      flex-direction: column; gap: 0;
-      padding: 12px 20px 32px;
-      border-top: 1px solid var(--gray-2);
-      transform: translateY(-12px); opacity: 0;
-      transition: transform .25s ease, opacity .2s ease;
-      pointer-events: none;
-    }
-    .navbar__drawer.open {
-      transform: translateY(0); opacity: 1; pointer-events: all;
-    }
-    .navbar__drawer a {
-      display: block; padding: 14px 8px;
-      font-size: 17px; font-weight: 600; color: var(--navy);
-      border-bottom: 1px solid var(--gray-2);
-      transition: color .2s;
-    }
-    .navbar__drawer a:hover { color: var(--teal); }
-    .navbar__drawer .drawer-cta {
-      margin-top: 20px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .navbar__drawer .btn-ghost {
-      width: 100%; text-align: center; padding: 14px;
-      border: 1.5px solid var(--gray-2); border-radius: var(--radius);
-    }
-    .navbar__drawer .btn-primary {
-      width: 100%; text-align: center; padding: 14px;
-      font-size: 15px;
-    }
-
-    /* ─── RESPONSIVE: TABLET (max 900px) ──────────────────── */
-    @media (max-width: 900px) {
-      .hero__inner { grid-template-columns: 1fr; gap: 48px; }
-      .hero__panel { display: none; }
-      .hero { padding: 72px 24px 88px; }
-      .hero__subtitle { font-size: 17px; }
-
-      .benefits__grid { grid-template-columns: 1fr 1fr; }
-      .benefits { padding: 72px 24px; }
-
-      .steps { grid-template-columns: 1fr 1fr; gap: 40px; }
-      .steps::before { display: none; }
-      .how-it-works { padding: 72px 24px; }
-
-      .cta-inner {
-        flex-direction: column; align-items: flex-start; gap: 36px;
-        padding: 48px 40px;
-      }
-      .cta-actions { align-items: flex-start; width: 100%; }
-      .btn-cta-primary { width: 100%; text-align: center; }
-
-      .footer__top { flex-direction: column; gap: 32px; }
-      .footer__links { gap: 32px; flex-wrap: wrap; }
-    }
-
-    /* ─── RESPONSIVE: MOBILE (max 640px) ──────────────────── */
-    @media (max-width: 640px) {
-      /* Navbar */
-      .navbar { padding: 0 20px; }
-      .navbar__nav { display: none; }
-      .navbar__actions { display: none; }
-      .navbar__hamburger { display: flex; }
-      .navbar__drawer { display: flex; }
-
-      /* Hero */
-      .hero { padding: 56px 20px 72px; }
-      .hero__badge { font-size: 11px; padding: 5px 12px; margin-bottom: 20px; }
-      .hero__title { font-size: clamp(30px, 8vw, 40px); letter-spacing: -1px; }
-      .hero__subtitle { font-size: 16px; margin-bottom: 28px; }
-      .hero__actions { flex-direction: column; align-items: stretch; gap: 10px; }
-      .btn-hero-primary { padding: 15px 24px; font-size: 15px; text-align: center; }
-      .btn-hero-secondary { padding: 14px 24px; justify-content: center; }
-      .hero__trust { flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-      .trust-div { display: none; }
-
-      /* Sections */
-      .section-header { margin-bottom: 40px; }
-      .section-subtitle { font-size: 15px; }
-
-      /* Benefits */
-      .benefits { padding: 56px 20px; }
-      .benefits__grid { grid-template-columns: 1fr; gap: 16px; }
-      .benefit-card { padding: 28px 22px; }
-
-      /* How it works */
-      .how-it-works { padding: 56px 20px; }
-      .steps { grid-template-columns: 1fr; gap: 32px; margin-top: 40px; }
-      .step { text-align: left; display: flex; align-items: flex-start; gap: 20px; padding: 0; }
-      .step-num { margin: 0; flex-shrink: 0; width: 48px; height: 48px; font-size: 16px; }
-      .step-text { flex: 1; }
-      .step-title { font-size: 15px; margin-bottom: 4px; }
-      .step-desc { font-size: 13px; }
-
-      /* CTA Banner */
-      .cta-banner { padding: 40px 20px; }
-      .cta-inner { padding: 40px 24px; border-radius: var(--radius-lg); gap: 28px; }
-      .cta-desc { font-size: 14px; }
-      .btn-cta-primary { padding: 14px 24px; font-size: 14px; }
-      .cta-guarantee { text-align: left; }
-
-      /* Footer */
-      footer { padding: 40px 20px 28px; }
-      .footer__top { gap: 28px; }
-      .footer__links { flex-direction: column; gap: 24px; }
-      .footer__bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
-      .footer-badges { flex-wrap: wrap; }
-
-      /* Modal */
-      .modal { border-radius: 20px 20px 0 0; max-height: 96vh; }
-      .modal-overlay { align-items: flex-end; padding: 0; }
-      .modal__head { padding: 20px 20px 16px; }
-      .modal__body { padding: 20px 20px 28px; }
-      .modal__title { font-size: 18px; }
-      .form-grid { grid-template-columns: 1fr; }
-      .form-grid .span-2 { grid-column: 1; }
-      .form-check { grid-column: 1; }
-      .form-divider { grid-column: 1; }
-      .btn-modal-submit { font-size: 14px; }
-    }
-  </style>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="/lp-config.js" defer></script>
+  <script src="/app.js" defer></script>
 </head>
 <body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
 
-<!-- NAVBAR -->
-<header class="navbar" id="navbar">
-  <div class="navbar__inner">
-    <a href="#" class="navbar__logo" id="nav-logo" aria-label="Parcero">
-      <img src="/logo-parcero-navy.svg" alt="Parcero — Plataforma de parcerias imobiliárias" height="32" class="navbar__logo-img" />
-    </a>
-    <ul class="navbar__nav" role="navigation" aria-label="Menu principal">
-      <li><a href="#como-funciona" id="nav-link-como">Como funciona</a></li>
-      <li><a href="#beneficios" id="nav-link-ben">Benefícios</a></li>
-      <li><a href="#para-corretores" id="nav-link-cor">Para corretores</a></li>
-    </ul>
-    <div class="navbar__actions">
-      <button class="btn-ghost" id="btn-nav-entrar">Entrar</button>
-      <button class="btn-primary" id="btn-nav-cta">Turma Fundadora</button>
-    </div>
-    <!-- Hamburger (mobile only) -->
-    <button class="navbar__hamburger" id="navbar-hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="navbar-drawer">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
+  <!-- 1. TOPO -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#inicio" class="navbar__logo" aria-label="Parcero — Ir para o topo">
+        <img
+          src="/logo-parcero-navy.svg"
+          alt="Parcero"
+          width="151"
+          height="30"
+          class="navbar__logo-img"
+        />
+      </a>
 
-<!-- Mobile Drawer (menu) -->
-<nav class="navbar__drawer" id="navbar-drawer" aria-label="Menu mobile">
-  <a href="#como-funciona" class="drawer-link">Como funciona</a>
-  <a href="#beneficios" class="drawer-link">Benefícios</a>
-  <a href="#para-corretores" class="drawer-link">Para corretores</a>
-  <div class="drawer-cta">
-    <button class="btn-ghost" id="btn-drawer-entrar">Entrar</button>
-    <button class="btn-primary" id="btn-drawer-cta">Turma Fundadora</button>
-  </div>
-</nav>
+      <nav aria-label="Navegação principal">
+        <ul class="navbar__nav">
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#beneficios">Benefícios</a></li>
+          <li><a href="#preco">Preço</a></li>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+        </ul>
+      </nav>
 
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero__inner">
-    <!-- Copy -->
-    <div>
-      <div class="hero__badge">Plataforma de parcerias imobiliárias</div>
-      <h1 class="hero__title">Parcero conecta <em>quem tem o cliente</em> a quem tem o imóvel.</h1>
-      <p class="hero__subtitle">Encontre parceiros confiáveis, registre a indicação e acompanhe cada oportunidade até o fechamento.</p>
-      <div class="hero__actions">
-        <button class="btn-hero-primary" id="btn-hero-primary">Quero entrar na Turma Fundadora</button>
-        <button class="btn-hero-secondary" id="btn-hero-secondary">
-          Ver como funciona
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
-          </svg>
-        </button>
+      <div class="navbar__actions">
+        <a
+          href="https://parcero-mvp.vercel.app"
+          class="btn btn-ghost"
+          data-mvp-link
+          rel="noopener noreferrer"
+        >
+          Entrar
+        </a>
+        <a href="#turma-fundadora" class="btn btn-primary">
+          Candidate-se à Turma Fundadora
+        </a>
       </div>
-      <p style="margin-top:14px;font-size:13px;color:var(--gray-3);line-height:1.5;max-width:420px;">Até 50 vagas para corretores e imobiliárias que querem ajudar a construir o Parcero desde o começo.</p>
-      <div class="hero__trust">
-        <div class="trust-item">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.745 3.745 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.745 3.745 0 0 1 3.296-1.043A3.745 3.745 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.745 3.745 0 0 1 3.296 1.043 3.745 3.745 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/>
-          </svg>
-          Parceria registrada
-        </div>
-        <div class="trust-div"></div>
-        <div class="trust-item">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/>
-          </svg>
-          Sem conflito de interesse
-        </div>
-        <div class="trust-div"></div>
-        <div class="trust-item">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/>
-          </svg>
-          Corretores verificados
-        </div>
-      </div>
+
+      <button
+        type="button"
+        class="navbar__hamburger"
+        id="navbar-hamburger"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="navbar-drawer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
+  </header>
 
-    <!-- Product Panel -->
-    <div class="hero__panel" id="product-panel">
-      <div style="position:relative;">
-        <div class="panel-blob"></div>
+  <!-- Menu Mobile -->
+  <nav class="navbar__drawer" id="navbar-drawer" aria-label="Navegação mobile" hidden>
+    <a href="#como-funciona" class="drawer-link">Como funciona</a>
+    <a href="#beneficios" class="drawer-link">Benefícios</a>
+    <a href="#preco" class="drawer-link">Preço</a>
+    <a href="#faq" class="drawer-link">Perguntas frequentes</a>
+    <div class="drawer-cta">
+      <a
+        href="https://parcero-mvp.vercel.app"
+        class="btn btn-secondary btn-full"
+        data-mvp-link
+        rel="noopener noreferrer"
+      >
+        Entrar
+      </a>
+      <a href="#turma-fundadora" class="btn btn-primary btn-full">
+        Candidate-se à Turma Fundadora
+      </a>
+    </div>
+  </nav>
 
-        <!-- Float top-left -->
-        <div class="float-card float-card--tl">
-          <div class="float-icon float-icon--sky">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#46A6FF" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941"/>
-            </svg>
+  <main id="conteudo-principal">
+    <!-- 2. HERO + 3. MOCKUP ILUSTRATIVO DO PRODUTO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-heading">
+      <div class="hero__inner">
+        <div>
+          <div class="hero__badge">Turma Fundadora · Até 50 vagas</div>
+          <h1 class="hero__title" id="hero-heading">
+            Parcero conecta <em>quem tem o cliente</em> a quem tem o imóvel.
+          </h1>
+          <p class="hero__subtitle">
+            Cadastre seus imóveis e demandas, encontre parceiros na sua cidade e registre a parceria antes da visita.
+          </p>
+          <div class="hero__actions">
+            <a href="#turma-fundadora" class="btn btn-primary btn-lg">
+              Candidate-se à Turma Fundadora
+            </a>
+            <a href="#como-funciona" class="btn btn-secondary btn-lg">
+              Como funciona
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
           </div>
-          <div>
-            <div class="float-lbl">Oportunidades</div>
-            <div class="float-val">+38 esta semana</div>
-          </div>
+          <p class="hero__note">
+            Até 50 vagas selecionadas por região e perfil para corretores e imobiliárias testarem antes do lançamento.
+          </p>
+
+          <ul class="hero__trust" aria-label="Destaques das regras do Parcero">
+            <li class="trust-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+              </svg>
+              Endereço e proprietário ocultos
+            </li>
+            <li class="trust-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+              </svg>
+              Contato só após o aceite
+            </li>
+            <li class="trust-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75" />
+              </svg>
+              0% sobre a comissão
+            </li>
+          </ul>
         </div>
 
-        <!-- Main panel -->
-        <div class="product-panel">
-          <!-- Topbar -->
-          <div class="panel-header">
-            <div class="panel-header-logo">
-              <img src="/icon-parcero-white.svg" alt="Ícone Parcero" width="28" height="28" class="panel-header-icon" />
-              <span class="panel-header-name">parcero</span>
+        <!-- 3. MOCKUP ILUSTRATIVO -->
+        <figure class="hero__mockup" aria-label="Prévia ilustrativa da interface do Parcero">
+          <div class="mockup-frame">
+            <div class="mockup-header">
+              <div class="mockup-brand">
+                <img
+                  src="/icon-parcero-white.svg"
+                  alt=""
+                  width="28"
+                  height="19"
+                  class="mockup-brand-icon"
+                  aria-hidden="true"
+                />
+                <span class="mockup-brand-name">parcero</span>
+              </div>
+              <span class="mockup-illustrative-pill">Imagem ilustrativa</span>
             </div>
-            <div class="panel-tab">Oportunidades</div>
-          </div>
 
-          <!-- Notification -->
-          <div class="panel-notif">
-            <div class="notif-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/>
+            <div class="mockup-body">
+              <div class="mockup-alert">
+                <div class="mockup-alert-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="mockup-alert-title">Vitrine protegida entre corretores</div>
+                  <div class="mockup-alert-desc">
+                    Exibe fotos e informações comerciais. Sem endereço completo e sem contato do proprietário.
+                  </div>
+                </div>
+              </div>
+
+              <div class="mockup-card">
+                <div class="mockup-card__head">
+                  <div>
+                    <span class="mockup-tag">Exemplo · Apartamento</span>
+                    <div class="mockup-card__title">Bairro Jardim Central</div>
+                    <div class="mockup-card__loc">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                      </svg>
+                      Endereço exato oculto · Somente bairro/condomínio
+                    </div>
+                  </div>
+                  <div class="mockup-card__price-wrap">
+                    <div class="mockup-card__price-lbl">Valor exemplo</div>
+                    <div class="mockup-card__price">R$ 420.000</div>
+                  </div>
+                </div>
+
+                <div class="mockup-card__content">
+                  <div class="mockup-chips">
+                    <span class="mockup-chip">3 quartos</span>
+                    <span class="mockup-chip">2 vagas</span>
+                    <span class="mockup-chip">Fotos e ficha comercial</span>
+                  </div>
+
+                  <div class="mockup-terms">
+                    <div class="mockup-terms__row">
+                      <span class="mockup-terms__label">Divisão de comissão sugerida</span>
+                      <span class="mockup-terms__val">50% / 50% (editável)</span>
+                    </div>
+                    <div class="mockup-terms__row">
+                      <span class="mockup-terms__label">Taxa da plataforma sobre a venda</span>
+                      <span class="mockup-terms__val">0%</span>
+                    </div>
+                  </div>
+
+                  <div class="mockup-lock">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                    Contato do corretor parceiro liberado somente após o aceite.
+                  </div>
+
+                  <a href="#como-funciona" class="btn btn-primary btn-full">
+                    Ver etapas da parceria
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mockup-caption">
+            Imagem ilustrativa da experiência do produto. Os dados exibidos no card são apenas exemplificativos.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. COMO FUNCIONA EM 4 ETAPAS -->
+    <section class="section section--white" id="como-funciona" aria-labelledby="como-funciona-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Como funciona</div>
+          <h2 class="section-title" id="como-funciona-heading">
+            Do cadastro à visita em 4 etapas claras
+          </h2>
+          <p class="section-subtitle">
+            Fluxo direto para corretores e imobiliárias que querem fazer parceria na própria cidade sem perder o controle da carteira.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-num" aria-hidden="true">1</div>
+            <h3 class="step-title">Cadastre o imóvel ou a demanda do seu cliente</h3>
+            <p class="step-desc">
+              Publique imóveis da sua carteira com fotos e informações comerciais (apenas bairro ou condomínio) ou registre o perfil do imóvel que seu cliente procura.
+            </p>
+          </li>
+          <li class="step-card">
+            <div class="step-num" aria-hidden="true">2</div>
+            <h3 class="step-title">Encontre parceiros e imóveis compatíveis na sua cidade</h3>
+            <p class="step-desc">
+              Visualize oportunidades locais dentro da rede da sua cidade ou região, conectando quem tem o imóvel a quem já está com o cliente pronto para visitar.
+            </p>
+          </li>
+          <li class="step-card">
+            <div class="step-num" aria-hidden="true">3</div>
+            <h3 class="step-title">Envie a proposta e registre os termos da parceria</h3>
+            <p class="step-desc">
+              Envie a proposta com a divisão de comissão combinada entre vocês (padrão sugerido de 50/50, editável) e deixe o acordo registrado na plataforma antes da visita.
+            </p>
+          </li>
+          <li class="step-card">
+            <div class="step-num" aria-hidden="true">4</div>
+            <h3 class="step-title">Com o aceite do parceiro, o contato é liberado</h3>
+            <p class="step-desc">
+              Somente depois que o outro corretor aceita a parceria os contatos são liberados. A partir daí, vocês conduzem a visita e a negociação diretamente.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. REGRAS QUE PROTEGEM O CORRETOR -->
+    <section class="section section--sand" id="regras" aria-labelledby="regras-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Regras do Parcero</div>
+          <h2 class="section-title" id="regras-heading">
+            Regras que protegem o corretor em cada parceria
+          </h2>
+          <p class="section-subtitle">
+            O Parcero foi desenhado para evitar exposição desnecessária da carteira e deixar o combinado claro antes da visita.
+          </p>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-card">
+            <div class="rule-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
               </svg>
             </div>
             <div>
-              <div class="notif-label">Novo encaixe encontrado</div>
-              <div class="notif-title">Imóvel compatível com a demanda do seu cliente</div>
-              <div class="notif-time">Agora mesmo</div>
+              <h3 class="rule-title">Endereço completo e proprietário ocultos</h3>
+              <p class="rule-desc">
+                O imóvel aparece com fotos, características comerciais e somente o bairro ou condomínio. O endereço exato e os dados do proprietário nunca ficam abertos na vitrine.
+              </p>
             </div>
-          </div>
+          </article>
 
-          <!-- Property card -->
-          <div class="panel-card">
-            <div class="card-head">
-              <div>
-                <div class="card-badge">Apartamento</div>
-                <div class="card-title">Itapetininga / SP</div>
-                <div class="card-loc">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
-                  </svg>
-                  São Paulo, Brasil
-                </div>
-              </div>
-              <div>
-                <div class="card-price-lbl">Valor</div>
-                <div class="card-price">R$ 420.000</div>
-              </div>
+          <article class="rule-card">
+            <div class="rule-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+              </svg>
             </div>
-            <div class="card-body">
-              <div class="card-features">
-                <div class="feat-chip">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2 19V8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v11M2 14h20M6 10h4M14 10h4"/>
-                  </svg>
-                  3 quartos
-                </div>
-                <div class="feat-chip">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
-                  </svg>
-                  2 vagas
-                </div>
-              </div>
-              <div class="card-match">
-                <div class="match-dot"></div>
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.745 3.745 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.745 3.745 0 0 1 3.296-1.043A3.745 3.745 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.745 3.745 0 0 1 3.296 1.043 3.745 3.745 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/>
-                </svg>
-                Compatível com sua demanda
-              </div>
-              <button class="btn-card" id="btn-panel-ver">
-                Ver oportunidade
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
-                </svg>
-              </button>
+            <div>
+              <h3 class="rule-title">Contato do parceiro só após o aceite</h3>
+              <p class="rule-desc">
+                Enviar uma proposta não libera telefone nem e-mail. O contato do outro corretor só é exibido depois que ele aceita formalmente a parceria na plataforma.
+              </p>
             </div>
-          </div>
+          </article>
 
-          <!-- Mini stats -->
-          <div class="panel-stats">
-            <div>
-              <div class="stat-val">14</div>
-              <div class="stat-lbl">Parcerias ativas</div>
+          <article class="rule-card">
+            <div class="rule-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+              </svg>
             </div>
             <div>
-              <div class="stat-val">3</div>
-              <div class="stat-lbl">Em negociação</div>
+              <h3 class="rule-title">Comissão combinada entre os corretores</h3>
+              <p class="rule-desc">
+                A divisão da comissão é definida pelas partes, com sugestão inicial de 50/50 editável. O Parcero não cobra nem retém percentual sobre a venda.
+              </p>
+            </div>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+              </svg>
             </div>
             <div>
-              <div class="stat-val">R$ 2,1M</div>
-              <div class="stat-lbl">Volume captado</div>
+              <h3 class="rule-title">Parceria registrada antes da visita</h3>
+              <p class="rule-desc">
+                Os termos combinados entre os dois corretores ficam registrados na plataforma com histórico da proposta e do aceite, antes de irem para a visita.
+              </p>
             </div>
-          </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BENEFÍCIOS -->
+    <section class="section section--white" id="beneficios" aria-labelledby="beneficios-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Benefícios</div>
+          <h2 class="section-title" id="beneficios-heading">
+            Valor prático para os dois lados da negociação
+          </h2>
+          <p class="section-subtitle">
+            Seja na captação ou no atendimento ao comprador, o Parcero organiza a parceria sem depender de grupos desorganizados de mensagens.
+          </p>
         </div>
 
-        <!-- Float bottom-right -->
-        <div class="float-card float-card--br">
-          <div class="float-icon float-icon--teal">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#16B8A6" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Z"/>
-            </svg>
+        <div class="benefits-grid">
+          <article class="benefit-panel">
+            <div>
+              <span class="benefit-badge">Para quem tem imóvel</span>
+              <h3 class="benefit-panel__title">
+                Mais corretores oferecendo sua carteira para clientes reais
+              </h3>
+              <p class="benefit-panel__desc">
+                Coloque seus imóveis no radar de outros profissionais da sua cidade que já estão atendendo compradores com perfil compatível.
+              </p>
+              <ul class="check-list">
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                  <span>Exiba fotos e ficha comercial mantendo endereço completo e proprietário ocultos.</span>
+                </li>
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                  <span>Avalie cada proposta de parceria antes de decidir aceitar e liberar seu contato.</span>
+                </li>
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                  <span>Combine e registre a divisão da comissão diretamente com o parceiro.</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#turma-fundadora" class="benefit-cta">
+              Cadastrar minha carteira na Turma Fundadora
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </article>
+
+          <article class="benefit-panel">
+            <div>
+              <span class="benefit-badge">Para quem tem cliente</span>
+              <h3 class="benefit-panel__title">
+                Acesso a imóveis fora dos portais, sem captar tudo sozinho
+              </h3>
+              <p class="benefit-panel__desc">
+                Registre a demanda do seu cliente e encontre opções cadastradas diretamente por colegas e imobiliárias da sua cidade.
+              </p>
+              <ul class="check-list">
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                  <span>Amplie as opções para o seu comprador sem depender apenas da própria captação.</span>
+                </li>
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                  <span>Envie propostas objetivas com divisão de comissão já alinhada (50/50 editável).</span>
+                </li>
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                  <span>Tenha os termos registrados na plataforma antes de agendar a visita com o cliente.</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#turma-fundadora" class="benefit-cta">
+              Encontrar imóveis na Turma Fundadora
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PREÇO -->
+    <section class="section section--sand" id="preco" aria-labelledby="preco-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Preço</div>
+          <h2 class="section-title" id="preco-heading">
+            Assinatura mensal simples. Sem comissão sobre suas vendas.
+          </h2>
+          <p class="section-subtitle">
+            O Parcero é sustentado por assinatura mensal por corretor. A comissão da venda permanece integralmente entre os corretores parceiros.
+          </p>
+        </div>
+
+        <div class="pricing-layout">
+          <div class="pricing-card">
+            <div>
+              <span class="pricing-pill">Plano após o lançamento</span>
+              <div class="pricing-amount-row">
+                <span class="pricing-amount">R$ 89,90</span>
+                <span class="pricing-period">/ mês por corretor</span>
+              </div>
+              <div class="pricing-zero">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                </svg>
+                0% de comissão para a plataforma
+              </div>
+
+              <div style="margin-top: 24px;">
+                <p class="pricing-includes-title">O que a assinatura inclui</p>
+                <ul class="check-list">
+                  <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                    </svg>
+                    <span>Acesso à rede de corretores e imobiliárias da sua cidade</span>
+                  </li>
+                  <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                    </svg>
+                    <span>Cadastro de imóveis da carteira e demandas de clientes</span>
+                  </li>
+                  <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                    </svg>
+                    <span>Envio e recebimento de propostas de parceria com divisão editável</span>
+                  </li>
+                  <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                    </svg>
+                    <span>Registro dos termos combinados da parceria na plataforma</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <a href="#turma-fundadora" class="btn btn-primary btn-lg btn-full">
+              Candidate-se à Turma Fundadora
+            </a>
           </div>
+
+          <aside class="founder-note-card" aria-label="Condições da Turma Fundadora">
+            <div>
+              <div class="section-tag">Antes do lançamento</div>
+              <h3>Como funciona para a Turma Fundadora</h3>
+              <p>
+                A Turma Fundadora participa dos testes antes do lançamento comercial para validar o produto na prática, cadastrar imóveis e demandas reais e ajudar a priorizar melhorias.
+              </p>
+              <p class="muted-small" data-condicao-fundador>
+                A condição especial de membro fundador e o prazo de validade serão confirmados diretamente aos participantes selecionados no convite oficial.
+              </p>
+            </div>
+            <a href="#turma-fundadora" class="btn btn-on-dark btn-full">
+              Quero me candidatar
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TURMA FUNDADORA + FORMULÁRIO -->
+    <section class="section section--navy" id="turma-fundadora" aria-labelledby="turma-heading">
+      <div class="container">
+        <div class="founder-grid">
           <div>
-            <div class="float-lbl">Parceiro encontrado</div>
-            <div class="float-val">Novo match disponível</div>
+            <div class="section-header section-header--left">
+              <div class="section-tag">Turma Fundadora</div>
+              <h2 class="section-title" id="turma-heading">
+                Ajude a estrear o Parcero na sua região
+              </h2>
+              <p class="section-subtitle" data-primeira-turma>
+                O lançamento será feito uma cidade ou região por vez para garantir liquidez local entre quem tem o imóvel e quem tem o cliente.
+              </p>
+            </div>
+
+            <div class="founder-meta-badges" id="founder-meta-badges">
+              <span class="founder-meta-badge">Até 50 participantes</span>
+              <span class="founder-meta-badge">Seleção por região e perfil</span>
+            </div>
+
+            <div class="founder-points">
+              <div class="founder-point">
+                <h3>Quem pode se candidatar</h3>
+                <p>
+                  Corretores autônomos e imobiliárias com atuação ativa na intermediação de imóveis. O cadastro na plataforma solicita CRECI/UF, e nesta etapa o perfil profissional é considerado na seleção.
+                </p>
+              </div>
+              <div class="founder-point">
+                <h3>Critério de seleção e limite</h3>
+                <p>
+                  São até 50 vagas selecionadas por concentração regional e equilíbrio de perfil entre carteira de imóveis e atendimento a clientes.
+                </p>
+              </div>
+              <div class="founder-point">
+                <h3>O que se espera do membro fundador</h3>
+                <p>
+                  Testar a plataforma na rotina real, cadastrar imóveis ou demandas verdadeiras da sua operação e compartilhar feedback direto com a equipe do Parcero.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulário de Candidatura -->
+          <div class="form-card" id="formulario-candidatura">
+            <!-- Estado de sucesso -->
+            <div class="form-success" id="form-success" tabindex="-1" role="status" aria-live="polite">
+              <div class="success-badge-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+              </div>
+              <h3 id="success-title">Candidatura registrada!</h3>
+              <p id="success-message">
+                Recebemos seus dados para a Turma Fundadora do Parcero. Vamos analisar os perfis por região e entrar em contato pelo WhatsApp ou e-mail informados.
+              </p>
+              <div class="success-steps">
+                <div class="success-steps__title">Próximos passos</div>
+                <ol>
+                  <li>Analisamos as candidaturas agrupadas por cidade/região e perfil profissional.</li>
+                  <li>Os selecionados recebem o convite com acesso ao beta e a confirmação das condições da Turma Fundadora.</li>
+                  <li>Fique atento ao WhatsApp e ao e-mail cadastrados.</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Corpo do formulário -->
+            <div class="form-body" id="form-body">
+              <h3 class="form-card__title">Formulário de candidatura</h3>
+              <p class="form-card__subtitle">
+                Preencha seus dados abaixo. Leva menos de 1 minuto.
+              </p>
+
+              <form id="turma-form" method="post" novalidate autocomplete="on">
+                <!-- Campo honeypot anti-spam -->
+                <div class="hp-field" aria-hidden="true">
+                  <label for="f-website">Não preencha este campo</label>
+                  <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="form-grid">
+                  <!-- Nome completo -->
+                  <div class="form-group span-2">
+                    <label class="form-label" for="f-nome">
+                      Nome completo<span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      class="form-input"
+                      id="f-nome"
+                      name="nome"
+                      type="text"
+                      placeholder="Seu nome completo"
+                      autocomplete="name"
+                      required
+                      aria-required="true"
+                      aria-describedby="err-nome"
+                    />
+                    <span class="form-error" id="err-nome" role="alert">Informe seu nome completo (mínimo 2 caracteres).</span>
+                  </div>
+
+                  <!-- E-mail -->
+                  <div class="form-group">
+                    <label class="form-label" for="f-email">
+                      E-mail<span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      class="form-input"
+                      id="f-email"
+                      name="email"
+                      type="email"
+                      placeholder="voce@exemplo.com.br"
+                      autocomplete="email"
+                      required
+                      aria-required="true"
+                      aria-describedby="err-email"
+                    />
+                    <span class="form-error" id="err-email" role="alert">Informe um endereço de e-mail válido.</span>
+                  </div>
+
+                  <!-- WhatsApp -->
+                  <div class="form-group">
+                    <label class="form-label" for="f-whatsapp">
+                      WhatsApp<span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      class="form-input"
+                      id="f-whatsapp"
+                      name="whatsapp"
+                      type="tel"
+                      inputmode="numeric"
+                      placeholder="(11) 99999-9999"
+                      autocomplete="tel-national"
+                      maxlength="15"
+                      required
+                      aria-required="true"
+                      aria-describedby="err-whatsapp"
+                    />
+                    <span class="form-error" id="err-whatsapp" role="alert">Informe um WhatsApp brasileiro válido com DDD.</span>
+                  </div>
+
+                  <!-- Cidade -->
+                  <div class="form-group">
+                    <label class="form-label" for="f-cidade">
+                      Cidade<span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      class="form-input"
+                      id="f-cidade"
+                      name="cidade"
+                      type="text"
+                      placeholder="Sua cidade de atuação"
+                      autocomplete="address-level2"
+                      required
+                      aria-required="true"
+                      aria-describedby="err-cidade"
+                    />
+                    <span class="form-error" id="err-cidade" role="alert">Informe sua cidade de atuação.</span>
+                  </div>
+
+                  <!-- UF -->
+                  <div class="form-group">
+                    <label class="form-label" for="f-estado">
+                      UF<span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      class="form-select"
+                      id="f-estado"
+                      name="estado"
+                      required
+                      aria-required="true"
+                      aria-describedby="err-estado"
+                    >
+                      <option value="" disabled selected>Selecione o estado</option>
+                      <option value="AC">AC — Acre</option>
+                      <option value="AL">AL — Alagoas</option>
+                      <option value="AP">AP — Amapá</option>
+                      <option value="AM">AM — Amazonas</option>
+                      <option value="BA">BA — Bahia</option>
+                      <option value="CE">CE — Ceará</option>
+                      <option value="DF">DF — Distrito Federal</option>
+                      <option value="ES">ES — Espírito Santo</option>
+                      <option value="GO">GO — Goiás</option>
+                      <option value="MA">MA — Maranhão</option>
+                      <option value="MT">MT — Mato Grosso</option>
+                      <option value="MS">MS — Mato Grosso do Sul</option>
+                      <option value="MG">MG — Minas Gerais</option>
+                      <option value="PA">PA — Pará</option>
+                      <option value="PB">PB — Paraíba</option>
+                      <option value="PR">PR — Paraná</option>
+                      <option value="PE">PE — Pernambuco</option>
+                      <option value="PI">PI — Piauí</option>
+                      <option value="RJ">RJ — Rio de Janeiro</option>
+                      <option value="RN">RN — Rio Grande do Norte</option>
+                      <option value="RS">RS — Rio Grande do Sul</option>
+                      <option value="RO">RO — Rondônia</option>
+                      <option value="RR">RR — Roraima</option>
+                      <option value="SC">SC — Santa Catarina</option>
+                      <option value="SP">SP — São Paulo</option>
+                      <option value="SE">SE — Sergipe</option>
+                      <option value="TO">TO — Tocantins</option>
+                    </select>
+                    <span class="form-error" id="err-estado" role="alert">Selecione seu estado (UF).</span>
+                  </div>
+
+                  <!-- Perfil -->
+                  <div class="form-group">
+                    <label class="form-label" for="f-perfil">
+                      Perfil<span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      class="form-select"
+                      id="f-perfil"
+                      name="perfil_atuacao"
+                      required
+                      aria-required="true"
+                      aria-describedby="err-perfil"
+                    >
+                      <option value="" disabled selected>Selecione seu perfil</option>
+                      <option value="corretor_autonomo">Corretor autônomo</option>
+                      <option value="imobiliaria">Imobiliária</option>
+                    </select>
+                    <span class="form-error" id="err-perfil" role="alert">Selecione seu perfil de atuação.</span>
+                  </div>
+
+                  <!-- Interesse principal -->
+                  <div class="form-group">
+                    <label class="form-label" for="f-interesse">
+                      Interesse principal<span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      class="form-select"
+                      id="f-interesse"
+                      name="interesse_principal"
+                      required
+                      aria-required="true"
+                      aria-describedby="err-interesse"
+                    >
+                      <option value="" disabled selected>Selecione uma opção</option>
+                      <option value="tenho_imoveis">Tenho imóveis</option>
+                      <option value="tenho_clientes">Tenho clientes / demandas</option>
+                      <option value="ambos">Ambos</option>
+                    </select>
+                    <span class="form-error" id="err-interesse" role="alert">Selecione seu interesse principal.</span>
+                  </div>
+
+                  <!-- CRECI/UF (opcional nesta etapa) -->
+                  <div class="form-group span-2">
+                    <label class="form-label" for="f-creci">
+                      CRECI/UF<span class="opt">(opcional nesta etapa)</span>
+                    </label>
+                    <input
+                      class="form-input"
+                      id="f-creci"
+                      name="creci"
+                      type="text"
+                      placeholder="Ex.: 123456-F / SP"
+                      maxlength="40"
+                      aria-describedby="help-creci"
+                    />
+                    <span class="form-help" id="help-creci">
+                      O cadastro na plataforma pede CRECI/UF. Informar agora ajuda na avaliação do perfil para a Turma Fundadora.
+                    </span>
+                  </div>
+
+                  <!-- Aceite Termos e Privacidade -->
+                  <div class="form-check-wrap" id="terms-wrap">
+                    <div class="form-check-row">
+                      <input
+                        type="checkbox"
+                        id="f-termos"
+                        name="termos"
+                        required
+                        aria-required="true"
+                        aria-describedby="err-termos"
+                      />
+                      <label class="form-check-label" for="f-termos">
+                        Li e concordo com os
+                        <a href="/termos.html" target="_blank" rel="noopener noreferrer">Termos de Uso</a>
+                        e com a
+                        <a href="/privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
+                        do Parcero, autorizando o uso dos meus dados para análise da candidatura e contato sobre a Turma Fundadora.
+                      </label>
+                    </div>
+                    <span class="form-error" id="err-termos" role="alert">
+                      Você precisa aceitar os Termos de Uso e a Política de Privacidade para enviar a candidatura.
+                    </span>
+                  </div>
+                </div>
+
+                <div class="form-global-error" id="form-global-error" role="alert"></div>
+
+                <button type="submit" class="btn btn-primary btn-full btn-submit" id="btn-submit">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span id="btn-submit-label">Enviar candidatura para a Turma Fundadora</span>
+                </button>
+
+                <p class="form-disclaimer">
+                  O envio do formulário registra seu interesse e não garante vaga automática. A seleção considera região e perfil profissional.
+                </p>
+              </form>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- BENEFITS -->
-<section class="benefits" id="beneficios">
-  <div class="section-header reveal">
-    <div class="section-tag"><span></span>Para corretores</div>
-    <h2 class="section-title">Tudo que você precisa para fechar mais</h2>
-    <p class="section-subtitle">Menos tempo procurando, mais tempo negociando. Parcero organiza cada etapa da parceria.</p>
-  </div>
-  <div class="benefits__grid">
-    <div class="benefit-card reveal reveal-d1">
-      <div class="benefit-step">Passo 01</div>
-      <div class="benefit-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/>
-        </svg>
-      </div>
-      <h3 class="benefit-title">Encontre o parceiro certo</h3>
-      <p class="benefit-desc">Conecte-se com corretores que têm o imóvel que o seu cliente procura. Parcero analisa as demandas e sugere os melhores encaixes automaticamente.</p>
-      <div class="benefit-link">Saiba mais <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></div>
-    </div>
-    <div class="benefit-card reveal reveal-d2">
-      <div class="benefit-step">Passo 02</div>
-      <div class="benefit-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>
-        </svg>
-      </div>
-      <h3 class="benefit-title">Registre a parceria antes da visita</h3>
-      <p class="benefit-desc">Formalize o acordo com um clique antes de qualquer visita. Seu registro fica na plataforma, protegendo ambas as partes desde o início da negociação.</p>
-      <div class="benefit-link">Saiba mais <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></div>
-    </div>
-    <div class="benefit-card reveal reveal-d3">
-      <div class="benefit-step">Passo 03</div>
-      <div class="benefit-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>
-        </svg>
-      </div>
-      <h3 class="benefit-title">Acompanhe até o fechamento</h3>
-      <p class="benefit-desc">Veja o status de cada oportunidade em tempo real. Da indicação à comissão, tudo fica visível e organizado em um único painel de controle.</p>
-      <div class="benefit-link">Saiba mais <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></div>
-    </div>
-  </div>
-</section>
+    <!-- 9. PERGUNTAS FREQUENTES -->
+    <section class="section section--white" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Perguntas frequentes</div>
+          <h2 class="section-title" id="faq-heading">
+            Dúvidas comuns sobre o Parcero
+          </h2>
+          <p class="section-subtitle">
+            Respostas diretas sobre preço, comissão, privacidade do imóvel e funcionamento da Turma Fundadora.
+          </p>
+        </div>
 
-<!-- HOW IT WORKS -->
-<section class="how-it-works" id="como-funciona">
-  <div class="how__inner">
-    <div class="section-header reveal">
-      <div class="section-tag"><span></span>Como funciona</div>
-      <h2 class="section-title">Da demanda ao fechamento em 4 etapas</h2>
-      <p class="section-subtitle">Simples e direto. Parcero foi desenhado para o dia a dia real do corretor brasileiro.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal reveal-d1">
-        <div class="step-num">1</div>
-        <div class="step-text">
-          <div class="step-title">Cadastre sua demanda</div>
-          <div class="step-desc">Informe o perfil do cliente e o tipo de imóvel que ele está buscando.</div>
-        </div>
-      </div>
-      <div class="step reveal reveal-d2">
-        <div class="step-num">2</div>
-        <div class="step-text">
-          <div class="step-title">Receba encaixes</div>
-          <div class="step-desc">A plataforma sugere imóveis e corretores compatíveis com a demanda.</div>
-        </div>
-      </div>
-      <div class="step reveal reveal-d3">
-        <div class="step-num">3</div>
-        <div class="step-text">
-          <div class="step-title">Registre a parceria</div>
-          <div class="step-desc">Formalize o acordo antes da visita, com ambas as partes cientes.</div>
-        </div>
-      </div>
-      <div class="step reveal reveal-d4">
-        <div class="step-num">4</div>
-        <div class="step-text">
-          <div class="step-title">Feche e receba</div>
-          <div class="step-desc">Acompanhe o processo e receba sua comissão com total transpar\u00eancia.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Quanto custa usar o Parcero?</span>
+              <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Após o lançamento oficial, o Parcero terá assinatura mensal de <strong>R$ 89,90 por corretor</strong>. Durante a fase de testes, a Turma Fundadora testa a plataforma antes do lançamento e tem a condição especial confirmada diretamente aos participantes selecionados.
+            </div>
+          </details>
 
-<!-- CTA BANNER -->
-<section class="cta-banner" id="para-corretores">
-  <div class="cta-inner reveal">
-    <div class="cta-content">
-      <div class="cta-eyebrow">TURMA FUNDADORA</div>
-      <h2 class="cta-title">Ajude a construir a rede que vai<br>transformar suas parcerias.</h2>
-      <p class="cta-desc">Estamos selecionando até 50 corretores e imobiliárias para testar o Parcero antes do lançamento. Sua experiência vai ajudar a definir os recursos que realmente importam no dia a dia de uma parceria.</p>
-      <ul style="margin-top:20px;list-style:none;display:flex;flex-direction:column;gap:8px;">
-        <li style="font-size:14px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px;"><svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='#16B8A6' stroke-width='2.5'><path stroke-linecap='round' stroke-linejoin='round' d='M2.25 12.75 5.25 15.75 11.25 9'/></svg>Acesso antecipado ao beta</li>
-        <li style="font-size:14px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px;"><svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='#16B8A6' stroke-width='2.5'><path stroke-linecap='round' stroke-linejoin='round' d='M2.25 12.75 5.25 15.75 11.25 9'/></svg>Canal direto para enviar sugestões</li>
-        <li style="font-size:14px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px;"><svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='#16B8A6' stroke-width='2.5'><path stroke-linecap='round' stroke-linejoin='round' d='M2.25 12.75 5.25 15.75 11.25 9'/></svg>Condição especial de membro fundador</li>
-      </ul>
-      <p style="margin-top:18px;font-size:13px;color:rgba(255,255,255,.55);line-height:1.55;max-width:420px;">Quem participar ativamente do beta poderá receber acesso fundador vitalício ao plano base do Parcero.</p>
-      <p style="margin-top:8px;font-size:11px;color:rgba(255,255,255,.3);line-height:1.5;max-width:420px;">Recursos com custos variáveis, integrações premium e futuros módulos avançados poderão ter limites de uso ou contratação separada.</p>
-    </div>
-    <div class="cta-actions">
-      <button class="btn-cta-primary" id="btn-cta-primary">Candidate-se à Turma Fundadora</button>
-      <button class="btn-cta-secondary" id="btn-cta-secondary">
-        Ver como funciona
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
-        </svg>
-      </button>
-      <div class="cta-guarantee">Seleção por região e perfil · Até 50 vagas</div>
-    </div>
-  </div>
-</section>
+          <details class="faq-item">
+            <summary>
+              <span>A plataforma fica com parte da comissão?</span>
+              <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Não. O Parcero não cobra nem retém nenhum percentual sobre a comissão da venda ou da negociação. A receita da plataforma vem exclusivamente da assinatura mensal.
+            </div>
+          </details>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer__inner">
-    <div class="footer__top">
-      <div>
-        <div class="footer-logo">
-          <img src="/logo-parcero-white.svg" alt="Parcero — Plataforma de parcerias imobiliárias" height="32" class="footer__logo-img" />
+          <details class="faq-item">
+            <summary>
+              <span>Quem vê o endereço do imóvel?</span>
+              <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              O endereço completo não fica exposto na vitrine da plataforma. Os imóveis são exibidos com fotos, informações comerciais e somente o bairro ou condomínio, sempre sem o contato do proprietário.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Quando o contato do parceiro é liberado?</span>
+              <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              O contato do outro corretor só é liberado depois que ele aceita a proposta de parceria na plataforma. O simples envio de uma proposta ou solicitação não libera telefone nem e-mail.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Como fica a divisão da comissão?</span>
+              <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              A divisão é combinada livremente entre os dois corretores. A plataforma oferece o padrão sugerido de 50/50, que pode ser editado conforme o acordo das partes, e registra os termos combinados na parceria antes da visita.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Precisa ter CRECI para participar?</span>
+              <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              O Parcero é voltado a corretores e imobiliárias atuantes. O cadastro na plataforma pede CRECI/UF, e na seleção da Turma Fundadora o perfil profissional é considerado — embora o campo CRECI/UF seja opcional nesta etapa inicial de candidatura.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Em quais cidades o Parcero funciona?</span>
+              <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              O lançamento será feito uma cidade ou região por vez para garantir liquidez local entre oferta de imóveis e demanda de clientes. Ao enviar sua candidatura, sua cidade/UF entra no mapeamento de abertura das turmas.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>O que acontece depois que envio minha candidatura?</span>
+              <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Nossa equipe avalia os cadastros por região e perfil profissional para compor o grupo de até 50 participantes da Turma Fundadora. Os selecionados recebem contato pelo WhatsApp ou e-mail informados com orientações de acesso.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Posso cancelar a assinatura quando o plano pago começar?</span>
+              <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              Sim. Quando o plano pago de R$ 89,90/mês estiver ativo, você poderá cancelar a renovação mensal quando desejar, mantendo o acesso até o encerramento do ciclo vigente, conforme detalhado nos <a href="/termos.html" style="color:var(--teal-text);text-decoration:underline;font-weight:700;">Termos de Uso</a>.
+            </div>
+          </details>
         </div>
-        <p class="footer-tagline">A plataforma de parcerias imobiliárias para corretores brasileiros.</p>
       </div>
-      <div class="footer__links">
+    </section>
+  </main>
+
+  <!-- 10. RODAPÉ COMPLETO -->
+  <footer class="footer" id="rodape">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <div>
+          <a href="#inicio" aria-label="Parcero — Voltar ao topo">
+            <img
+              src="/logo-parcero-white.svg"
+              alt="Parcero"
+              width="151"
+              height="30"
+              class="footer__logo-img"
+            />
+          </a>
+          <p class="footer__desc">
+            Plataforma de parcerias imobiliárias que conecta quem tem o cliente a quem tem o imóvel, uma cidade por vez.
+          </p>
+        </div>
+
         <div class="footer-col">
-          <div class="footer-col-title">Produto</div>
+          <div class="footer-col__title">Navegação</div>
           <ul>
             <li><a href="#como-funciona">Como funciona</a></li>
             <li><a href="#beneficios">Benefícios</a></li>
-            <li><a href="#para-corretores">Para corretores</a></li>
-            <li><a href="#">Preços</a></li>
+            <li><a href="#preco">Preço</a></li>
+            <li><a href="#faq">Perguntas frequentes</a></li>
           </ul>
         </div>
+
         <div class="footer-col">
-          <div class="footer-col-title">Empresa</div>
+          <div class="footer-col__title">Plataforma e Legal</div>
           <ul>
-            <li><a href="#">Sobre o Parcero</a></li>
-            <li><a href="#">Blog</a></li>
-            <li><a href="#">Contato</a></li>
+            <li>
+              <a href="https://parcero-mvp.vercel.app" data-mvp-link rel="noopener noreferrer">
+                Entrar no Parcero
+              </a>
+            </li>
+            <li><a href="#turma-fundadora">Turma Fundadora</a></li>
+            <li><a href="/termos.html">Termos de Uso</a></li>
+            <li><a href="/privacidade.html">Política de Privacidade</a></li>
           </ul>
         </div>
-        <div class="footer-col">
-          <div class="footer-col-title">Legal</div>
-          <ul>
-            <li><a href="#">Termos de uso</a></li>
-            <li><a href="#">Privacidade</a></li>
-            <li><a href="#">LGPD</a></li>
-          </ul>
+
+        <div class="footer-col" id="contato">
+          <div class="footer-col__title">Contato</div>
+          <div class="footer-contact-note" data-contact-block>
+            <p>
+              Para dúvidas sobre a Turma Fundadora ou sobre a plataforma, envie sua candidatura ou acompanhe o contato da nossa equipe após o registro em
+              <a href="#turma-fundadora" data-contact-link>Turma Fundadora</a>.
+            </p>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="footer__bottom">
-      <div class="footer-copy">© 2025 Parcero. Todos os direitos reservados.</div>
-      <div class="footer-badges">
-        <div class="footer-badge">CRECI Friendly</div>
-        <div class="footer-badge">LGPD Compliant</div>
-        <div class="footer-badge">Feito no Brasil 🇧🇷</div>
+
+      <div class="footer__bottom">
+        <p>© <span data-current-year>2026</span> Parcero. Todos os direitos reservados.</p>
+        <p data-legal-entity hidden></p>
       </div>
     </div>
-  </div>
-</footer>
-
-<!-- ─── MODAL MEMBRO FUNDADOR ──────────────────────────────── -->
-<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal" id="modal-box">
-
-    <!-- Cabeçalho -->
-    <div class="modal__head">
-      <div class="modal__title-wrap">
-        <div class="modal__eyebrow">ACESSO ANTECIPADO · TURMA FUNDADORA</div>
-        <h2 class="modal__title" id="modal-title">Candidate-se à Turma Fundadora</h2>
-      </div>
-      <button class="modal__close" id="modal-close" aria-label="Fechar">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" d="M4 4l10 10M14 4L4 14"/>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Corpo -->
-    <div class="modal__body">
-
-      <!-- Estado de sucesso -->
-      <div class="modal-success" id="modal-success">
-        <div class="success-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" stroke="#16B8A6" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
-          </svg>
-        </div>
-        <p style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:0;">TURMA FUNDADORA</p>
-        <div class="success-title">Seu interesse foi registrado!</div>
-        <p class="success-desc">Vamos analisar os primeiros perfis por região e entrar em contato para confirmar os participantes da Turma Fundadora.</p>
-        <p style="font-size:13px;color:var(--gray-3);margin-top:-4px;">Fique de olho no WhatsApp e e-mail informados no cadastro.</p>
-        <button id="btn-success-close" style="margin-top:8px;padding:12px 28px;border-radius:var(--radius);border:1.5px solid var(--gray-2);background:transparent;font-family:inherit;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer;transition:background .2s,border-color .2s;" onmouseover="this.style.background='var(--sand)';this.style.borderColor='var(--navy)'" onmouseout="this.style.background='transparent';this.style.borderColor='var(--gray-2)'">Voltar ao início</button>
-      </div>
-
-      <!-- Formulário -->
-      <div class="modal-form-wrap" id="modal-form-wrap">
-        <p style="font-size:13px;color:var(--gray-4);line-height:1.5;margin-bottom:20px;">Estamos selecionando até 50 corretores e imobiliárias para participar do beta do Parcero.</p>
-        <form id="beta-form" novalidate autocomplete="on">
-          <div class="form-grid">
-
-            <!-- Nome -->
-            <div class="form-group span-2">
-              <label class="form-label" for="f-nome">Nome completo<span>*</span></label>
-              <input class="form-input" id="f-nome" name="nome" type="text" placeholder="Seu nome completo" autocomplete="name" required />
-              <span class="form-error-msg" id="err-nome">Informe seu nome completo.</span>
-            </div>
-
-            <!-- E-mail -->
-            <div class="form-group">
-              <label class="form-label" for="f-email">E-mail<span>*</span></label>
-              <input class="form-input" id="f-email" name="email" type="email" placeholder="seu@email.com" autocomplete="email" required />
-              <span class="form-error-msg" id="err-email">Informe um e-mail válido.</span>
-            </div>
-
-            <!-- WhatsApp -->
-            <div class="form-group">
-              <label class="form-label" for="f-whatsapp">WhatsApp<span>*</span></label>
-              <input class="form-input" id="f-whatsapp" name="whatsapp" type="tel" placeholder="(11) 99999-9999" autocomplete="tel" required />
-              <span class="form-error-msg" id="err-whatsapp">Informe um WhatsApp válido.</span>
-            </div>
-
-            <!-- CRECI -->
-            <div class="form-group">
-              <label class="form-label" for="f-creci">CRECI<span>*</span></label>
-              <input class="form-input" id="f-creci" name="creci" type="text" placeholder="Ex: 123456-F" required />
-              <span class="form-error-msg" id="err-creci">Informe seu CRECI.</span>
-            </div>
-
-            <!-- Estado -->
-            <div class="form-group">
-              <label class="form-label" for="f-estado">Estado (UF)<span>*</span></label>
-              <select class="form-select" id="f-estado" name="estado" required>
-                <option value="" disabled selected>Selecione...</option>
-                <option value="AC">AC — Acre</option>
-                <option value="AL">AL — Alagoas</option>
-                <option value="AP">AP — Amapá</option>
-                <option value="AM">AM — Amazonas</option>
-                <option value="BA">BA — Bahia</option>
-                <option value="CE">CE — Ceará</option>
-                <option value="DF">DF — Distrito Federal</option>
-                <option value="ES">ES — Espírito Santo</option>
-                <option value="GO">GO — Goiás</option>
-                <option value="MA">MA — Maranhão</option>
-                <option value="MT">MT — Mato Grosso</option>
-                <option value="MS">MS — Mato Grosso do Sul</option>
-                <option value="MG">MG — Minas Gerais</option>
-                <option value="PA">PA — Pará</option>
-                <option value="PB">PB — Paraíba</option>
-                <option value="PR">PR — Paraná</option>
-                <option value="PE">PE — Pernambuco</option>
-                <option value="PI">PI — Piauí</option>
-                <option value="RJ">RJ — Rio de Janeiro</option>
-                <option value="RN">RN — Rio Grande do Norte</option>
-                <option value="RS">RS — Rio Grande do Sul</option>
-                <option value="RO">RO — Rondônia</option>
-                <option value="RR">RR — Roraima</option>
-                <option value="SC">SC — Santa Catarina</option>
-                <option value="SP">SP — São Paulo</option>
-                <option value="SE">SE — Sergipe</option>
-                <option value="TO">TO — Tocantins</option>
-              </select>
-              <span class="form-error-msg" id="err-estado">Selecione seu estado.</span>
-            </div>
-
-            <!-- Cidade -->
-            <div class="form-group span-2">
-              <label class="form-label" for="f-cidade">Cidade<span>*</span></label>
-              <input class="form-input" id="f-cidade" name="cidade" type="text" placeholder="Sua cidade" autocomplete="address-level2" required />
-              <span class="form-error-msg" id="err-cidade">Informe sua cidade.</span>
-            </div>
-
-            <!-- Perfil de atuação -->
-            <div class="form-group span-2">
-              <label class="form-label" for="f-perfil">Perfil de atuação<span>*</span></label>
-              <select class="form-select" id="f-perfil" name="perfil_atuacao" required>
-                <option value="" disabled selected>Selecione seu perfil...</option>
-                <option value="corretor_autonomo">Corretor autônomo</option>
-                <option value="imobiliaria">Imobiliária</option>
-                <option value="gestor_comercial">Gestor comercial</option>
-                <option value="outro">Outro</option>
-              </select>
-              <span class="form-error-msg" id="err-perfil">Selecione seu perfil de atuação.</span>
-            </div>
-
-            <!-- Divisor opcional -->
-            <div class="form-divider span-2">
-              <span class="form-divider-label">Opcional — nos ajuda a construir melhor</span>
-            </div>
-
-            <!-- Como faz parcerias -->
-            <div class="form-group span-2">
-              <label class="form-label" for="f-parcerias">Como você faz parcerias hoje?</label>
-              <select class="form-select" id="f-parcerias" name="como_faz_parcerias">
-                <option value="" selected>Prefiro não responder</option>
-                <option value="grupos_whatsapp">Grupos de WhatsApp</option>
-                <option value="indicacao_direta">Indicação direta</option>
-                <option value="planilha_crm">Planilha ou CRM</option>
-                <option value="poucas_parcerias">Ainda faço poucas parcerias</option>
-                <option value="outro">Outro</option>
-              </select>
-            </div>
-
-            <!-- Como conheceu -->
-            <div class="form-group span-2">
-              <label class="form-label" for="f-origem">Como conheceu o Parcero?</label>
-              <select class="form-select" id="f-origem" name="como_conheceu">
-                <option value="" selected>Prefiro não responder</option>
-                <option value="grupo_whatsapp">Grupo de WhatsApp</option>
-                <option value="indicacao_corretor">Indicação de outro corretor</option>
-                <option value="instagram">Instagram</option>
-                <option value="google">Google</option>
-                <option value="outro">Outro</option>
-              </select>
-            </div>
-
-            <!-- Checkbox privacidade -->
-            <div class="form-check" id="check-wrap">
-              <input type="checkbox" id="f-privacy" name="privacy" required />
-              <label class="form-check-label" for="f-privacy">
-                Li e aceito a <a href="#" target="_blank">Política de Privacidade</a> do Parcero e autorizo o uso dos meus dados para fins de acesso ao beta e comunicações relacionadas ao produto.
-              </label>
-            </div>
-
-          </div><!-- /form-grid -->
-
-          <!-- Erro global (ex: e-mail duplicado) -->
-          <div class="form-global-error" id="form-global-error"></div>
-
-          <button type="submit" class="btn-modal-submit" id="btn-submit">
-            <div class="spinner"></div>
-            <span class="btn-label">Quero participar da Turma Fundadora</span>
-          </button>
-          <p style="font-size:11px;color:var(--gray-3);text-align:center;margin-top:10px;line-height:1.5;">O envio do cadastro não garante participação. Os perfis serão selecionados por região e aderência ao beta.</p>
-
-        </form>
-      </div><!-- /modal-form-wrap -->
-
-    </div><!-- /modal__body -->
-  </div><!-- /modal -->
-</div><!-- /modal-overlay -->
-
-<script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => io.observe(el));
-
-  // Smooth scroll anchors
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', (e) => {
-      const t = document.querySelector(link.getAttribute('href'));
-      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    });
-  });
-
-  // ─── Supabase config ────────────────────────────────────────
-  // ⚠️ Substitua pelos valores do seu projeto em:
-  // Supabase Dashboard → Settings → API
-  const SUPABASE_URL  = 'https://gstqpyhzeadphyogcqbs.supabase.co';
-  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdzdHFweWh6ZWFkcGh5b2djcWJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkzMTcxNDQsImV4cCI6MjEwNDg5MzE0NH0.PMf2oDFRvxQE59ct8Gbjv8_uFQiinFiCOzCRUSz_DmA';
-  // ────────────────────────────────────────────────────────────
-
-  // ─── Modal ──────────────────────────────────────────────────
-  const overlay   = document.getElementById('modal-overlay');
-  const modalBox  = document.getElementById('modal-box');
-  const closeBtn  = document.getElementById('modal-close');
-
-  function openModal() {
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => document.getElementById('f-nome')?.focus(), 300);
-  }
-  function closeModal() {
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  // Abre modal nos botões CTA — guarda o último botão que abriu para devolver foco
-  let _lastOpener = null;
-  ['btn-nav-cta', 'btn-hero-primary', 'btn-cta-primary'].forEach(id => {
-    const el = document.getElementById(id);
-    el?.addEventListener('click', () => { _lastOpener = el; openModal(); });
-  });
-
-  // Botão "Voltar ao início" na tela de sucesso
-  document.getElementById('btn-success-close')?.addEventListener('click', () => {
-    closeModal();
-    setTimeout(() => _lastOpener?.focus(), 300);
-  });
-
-  // Fecha com X ou clique fora
-  closeBtn?.addEventListener('click', closeModal);
-  overlay?.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-
-  // Secondary scroll — ambos os "Ver como funciona" apontam para #como-funciona
-  document.getElementById('btn-hero-secondary')?.addEventListener('click', () => {
-    document.getElementById('como-funciona')?.scrollIntoView({ behavior: 'smooth' });
-  });
-  document.getElementById('btn-cta-secondary')?.addEventListener('click', () => {
-    document.getElementById('como-funciona')?.scrollIntoView({ behavior: 'smooth' });
-  });
-
-  // ─── WhatsApp mask ──────────────────────────────────────────
-  function applyWaMask(raw) {
-    let d = raw.replace(/\D/g, '');
-    // Remove +55 colado
-    if (d.startsWith('55') && d.length > 11) d = d.slice(2);
-    d = d.slice(0, 11);
-    if (d.length <= 2)  return '(' + d;
-    if (d.length <= 7)  return '(' + d.slice(0,2) + ') ' + d.slice(2);
-    return '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
-  }
-  const waInput = document.getElementById('f-whatsapp');
-  waInput?.addEventListener('input', function() {
-    const pos = this.selectionStart;
-    this.value = applyWaMask(this.value);
-    try { this.setSelectionRange(pos, pos); } catch(_) {}
-  });
-  waInput?.addEventListener('paste', function(e) {
-    e.preventDefault();
-    const pasted = (e.clipboardData || window.clipboardData).getData('text');
-    this.value = applyWaMask(pasted);
-  });
-
-  // ─── Validação ──────────────────────────────────────────────
-  function setError(inputId, errId, show) {
-    const el  = document.getElementById(inputId);
-    const msg = document.getElementById(errId);
-    if (!el || !msg) return;
-    el.classList.toggle('error', show);
-    msg.classList.toggle('show', show);
-  }
-
-  function validateForm() {
-    let ok = true;
-    const nome    = document.getElementById('f-nome').value.trim();
-    const email   = document.getElementById('f-email').value.trim();
-    const wa      = document.getElementById('f-whatsapp').value.replace(/\D/g,'');
-    const creci   = document.getElementById('f-creci').value.trim();
-    const estado  = document.getElementById('f-estado').value;
-    const cidade  = document.getElementById('f-cidade').value.trim();
-    const perfil  = document.getElementById('f-perfil').value;
-    const privacy = document.getElementById('f-privacy').checked;
-
-    setError('f-nome',   'err-nome',    nome.length < 2);
-    setError('f-email',  'err-email',   !/^[^@]+@[^@]+\.[^@]+$/.test(email));
-    setError('f-whatsapp','err-whatsapp', wa.length < 10 || wa.length > 13);
-    setError('f-creci',  'err-creci',   creci.length < 1);
-    setError('f-estado', 'err-estado',  !estado);
-    setError('f-cidade', 'err-cidade',  cidade.length < 2);
-    setError('f-perfil', 'err-perfil',  !perfil);
-
-    const checkWrap = document.getElementById('check-wrap');
-    checkWrap?.classList.toggle('error', !privacy);
-
-    if (nome.length < 2)                         ok = false;
-    if (!/^[^@]+@[^@]+\.[^@]+$/.test(email))     ok = false;
-    if (wa.length < 10 || wa.length > 13)         ok = false;
-    if (creci.length < 1)                         ok = false;
-    if (!estado)                                  ok = false;
-    if (cidade.length < 2)                        ok = false;
-    if (!perfil)                                  ok = false;
-    if (!privacy)                                 ok = false;
-
-    return ok;
-  }
-
-  // ─── Submit ─────────────────────────────────────────────────
-  document.getElementById('beta-form')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const globalErr = document.getElementById('form-global-error');
-    globalErr.classList.remove('show');
-
-    if (!validateForm()) {
-      // Scroll para o primeiro campo com erro
-      const firstErr = document.querySelector('.form-input.error, .form-select.error');
-      firstErr?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-
-    const btn = document.getElementById('btn-submit');
-    btn.disabled = true;
-    btn.classList.add('loading');
-
-    const payload = {
-      nome:               document.getElementById('f-nome').value.trim(),
-      email:              document.getElementById('f-email').value.trim().toLowerCase(),
-      whatsapp:           document.getElementById('f-whatsapp').value.trim(),
-      creci:              document.getElementById('f-creci').value.trim().toUpperCase(),
-      cidade:             document.getElementById('f-cidade').value.trim(),
-      estado:             document.getElementById('f-estado').value,
-      perfil_atuacao:     document.getElementById('f-perfil').value,
-      como_faz_parcerias: document.getElementById('f-parcerias').value || null,
-      como_conheceu:      document.getElementById('f-origem').value || null,
-      privacy_accepted_at: new Date().toISOString(),
-      source: 'landing_page'
-    };
-
-    try {
-      // Verifica se as credenciais foram configuradas
-      if (SUPABASE_URL.includes('SEU_PROJECT_ID')) {
-        throw new Error('CONFIG: substitua SUPABASE_URL e SUPABASE_ANON no script.');
-      }
-
-      const { createClient } = supabase;
-      const sb = createClient(SUPABASE_URL, SUPABASE_ANON);
-      const { error } = await sb.from('beta_signups').insert(payload);
-
-      if (error) {
-        if (error.code === '23505') { // unique violation
-          globalErr.textContent = 'Este e-mail já está cadastrado na lista. Aguarde nosso contato!';
-        } else {
-          globalErr.textContent = 'Ocorreu um erro ao enviar. Tente novamente em instantes.';
-          console.error('Supabase error:', error);
-        }
-        globalErr.classList.add('show');
-        btn.disabled = false;
-        btn.classList.remove('loading');
-        return;
-      }
-
-      // Sucesso!
-      document.getElementById('modal-form-wrap').classList.add('hide');
-      document.getElementById('modal-success').classList.add('show');
-      modalBox.scrollTop = 0;
-
-    } catch (err) {
-      globalErr.textContent = err.message.startsWith('CONFIG:')
-        ? '⚠️ ' + err.message
-        : 'Erro inesperado. Tente novamente.';
-      globalErr.classList.add('show');
-      btn.disabled = false;
-      btn.classList.remove('loading');
-    }
-  });
-
-  // ─── Navbar shadow on scroll ─────────────────────────────────
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').style.boxShadow =
-      window.scrollY > 10 ? '0 4px 24px rgba(16,42,67,.08)' : 'none';
-  });
-
-  // ─── Mobile Hamburger / Drawer ───────────────────────────────
-  const hamburger = document.getElementById('navbar-hamburger');
-  const drawer    = document.getElementById('navbar-drawer');
-
-  function openDrawer() {
-    hamburger.classList.add('open');
-    drawer.classList.add('open');
-    hamburger.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeDrawer() {
-    hamburger.classList.remove('open');
-    drawer.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
-  function toggleDrawer() {
-    drawer.classList.contains('open') ? closeDrawer() : openDrawer();
-  }
-
-  hamburger?.addEventListener('click', toggleDrawer);
-
-  // Fechar ao clicar em links do drawer
-  drawer?.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      closeDrawer();
-    });
-  });
-
-  // Botão "Turma Fundadora" no drawer -> abre modal
-  document.getElementById('btn-drawer-cta')?.addEventListener('click', () => {
-    closeDrawer();
-    setTimeout(openModal, 180);
-    _lastOpener = document.getElementById('btn-drawer-cta');
-  });
-
-  // Fechar drawer no Escape
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer?.classList.contains('open')) closeDrawer();
-  });
-</script>
+  </footer>
 </body>
 </html>
